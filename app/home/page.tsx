@@ -1,10 +1,10 @@
 import { Metadata } from "next";
-import Hero from "@/components/home/Hero";
-import Stats from "@/components/home/Stats";
-import Features from "@/components/home/Features";
-import About from "@/components/home/About";
-import Pricing from "@/components/home/Pricing";
-import CTA from "@/components/home/CTA";
+import Hero from "@/app/home/components/Hero";
+import Stats from "@/app/home/components/Stats";
+import Features from "@/app/home/components/Features";
+import About from "@/app/home/components/About";
+import Pricing from "@/app/home/components/Pricing";
+import CTA from "@/app/home/components/CTA";
 
 export const metadata: Metadata = {
   title: "PayDashNet - Payment Gateway Dashboard Solution",

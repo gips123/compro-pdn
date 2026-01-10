@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { CreditCard, BarChart3, Link2, Shield, MessageCircle, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Produk & Layanan - PayDashNet",
@@ -8,37 +9,37 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   const features = [
     {
-      icon: "💳",
+      icon: CreditCard,
       title: "Payment Gateway",
       description: "Terima pembayaran dari berbagai metode: kartu kredit, virtual account, e-wallet, QRIS, dan lainnya.",
       benefits: ["Multi-channel", "Real-time processing", "Auto settlement"]
     },
     {
-      icon: "📊",
+      icon: BarChart3,
       title: "Dashboard Analytics",
       description: "Monitor semua transaksi dengan dashboard yang lengkap dan mudah dipahami.",
       benefits: ["Real-time reports", "Export data", "Visual charts"]
     },
     {
-      icon: "🔗",
+      icon: Link2,
       title: "API Integration",
       description: "Integrasi mudah dengan dokumentasi lengkap dan code examples yang jelas.",
       benefits: ["RESTful API", "Webhook support", "SDK tersedia"]
     },
     {
-      icon: "🔒",
+      icon: Shield,
       title: "Security & Compliance",
       description: "Keamanan tingkat enterprise dengan enkripsi dan compliance standar internasional.",
       benefits: ["PCI DSS compliant", "256-bit encryption", "Fraud detection"]
     },
     {
-      icon: "💬",
+      icon: MessageCircle,
       title: "Customer Support",
       description: "Tim support yang siap membantu kapan aja melalui berbagai channel.",
       benefits: ["24/7 availability", "Multi-channel support", "Dedicated account manager"]
     },
     {
-      icon: "⚡",
+      icon: Zap,
       title: "Quick Setup",
       description: "Setup akun dan mulai terima pembayaran dalam hitungan menit.",
       benefits: ["No complex setup", "Easy onboarding", "Quick approval"]
@@ -73,7 +74,9 @@ export default function ProductsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
               <div key={index} className="bg-white border border-gray-200 rounded-xl p-8 hover:shadow-lg transition">
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <feature.icon className="w-6 h-6 text-blue-600" />
+                </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   {feature.title}
                 </h3>
@@ -81,14 +84,15 @@ export default function ProductsPage() {
                   {feature.description}
                 </p>
                 <ul className="space-y-2">
-                  {feature.benefits.map((benefit, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-gray-600">
-                      <svg className="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      {benefit}
-                    </li>
-                  ))}
+                  {feature.benefits.map((benefit, idx) => {
+                    const CheckCircle2 = require("lucide-react").CheckCircle2;
+                    return (
+                      <li key={idx} className="flex items-center text-sm text-gray-600">
+                        <CheckCircle2 className="w-4 h-4 text-green-500 mr-2" />
+                        {benefit}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
@@ -191,5 +195,8 @@ export default function ProductsPage() {
     </div>
   );
 }
+
+
+
 
 

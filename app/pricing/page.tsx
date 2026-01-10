@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { Check, X } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Harga & Paket - PayDashNet",
@@ -142,9 +143,7 @@ export default function PricingPage() {
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start">
-                        <svg className="w-5 h-5 text-green-500 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
+                        <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0 mt-0.5" />
                         <span className="text-gray-700 text-sm">{feature}</span>
                       </li>
                     ))}
@@ -202,20 +201,50 @@ export default function PricingPage() {
                   {[
                     { feature: "Transaction Fee", starter: "2.9% + Rp 2K", business: "2.5% + Rp 1.5K", enterprise: "Custom" },
                     { feature: "Setup Fee", starter: "Gratis", business: "Rp 500K", enterprise: "Custom" },
-                    { feature: "Virtual Account", starter: "✓", business: "✓", enterprise: "✓" },
-                    { feature: "E-wallet & QRIS", starter: "✓", business: "✓", enterprise: "✓" },
-                    { feature: "Credit Card", starter: "–", business: "✓", enterprise: "✓" },
+                    { feature: "Virtual Account", starter: true, business: true, enterprise: true },
+                    { feature: "E-wallet & QRIS", starter: true, business: true, enterprise: true },
+                    { feature: "Credit Card", starter: false, business: true, enterprise: true },
                     { feature: "Dashboard Analytics", starter: "Basic", business: "Premium", enterprise: "Advanced" },
-                    { feature: "API & Webhook", starter: "–", business: "✓", enterprise: "✓" },
-                    { feature: "Custom Branding", starter: "–", business: "✓", enterprise: "✓" },
+                    { feature: "API & Webhook", starter: false, business: true, enterprise: true },
+                    { feature: "Custom Branding", starter: false, business: true, enterprise: true },
                     { feature: "Support", starter: "Email", business: "Chat", enterprise: "24/7 Dedicated" },
-                    { feature: "SLA", starter: "–", business: "–", enterprise: "✓" },
+                    { feature: "SLA", starter: false, business: false, enterprise: true },
                   ].map((row, index) => (
                     <tr key={index}>
                       <td className="px-6 py-4 text-sm text-gray-900">{row.feature}</td>
-                      <td className="px-6 py-4 text-sm text-gray-600 text-center">{row.starter}</td>
-                      <td className="px-6 py-4 text-sm text-gray-600 text-center">{row.business}</td>
-                      <td className="px-6 py-4 text-sm text-gray-600 text-center">{row.enterprise}</td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof row.starter === "boolean" ? (
+                          row.starter ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
+                        ) : (
+                          row.starter
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof row.business === "boolean" ? (
+                          row.business ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
+                        ) : (
+                          row.business
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof row.enterprise === "boolean" ? (
+                          row.enterprise ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
+                        ) : (
+                          row.enterprise
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -269,5 +298,8 @@ export default function PricingPage() {
     </div>
   );
 }
+
+
+
 
 
