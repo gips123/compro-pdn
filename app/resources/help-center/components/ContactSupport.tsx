@@ -21,7 +21,7 @@ export default function ContactSupport() {
                 </div>
                 <div className="flex items-center gap-3 text-gray-700">
                   <MessageCircle className="w-5 h-5 text-blue-600" />
-                  <span>support@paydashnet.com</span>
+                  <span>support@pdn.com</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-700">
                   <MessageCircle className="w-5 h-5 text-blue-600" />

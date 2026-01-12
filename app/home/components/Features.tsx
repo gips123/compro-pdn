@@ -1,70 +1,56 @@
-import { Shield, Zap, HeadphonesIcon, TrendingUp, Lock, Globe } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import * as Icons from "lucide-react";
+import { homeService } from "@/app/home/core/service";
+import { HomePageData } from "@/app/home/core/_models";
 
 export default function Features() {
-  const features = [
-    {
-      icon: Shield,
-      title: "Keamanan Terjamin",
-      description:
-        "Sistem keamanan berlapis dengan enkripsi tingkat enterprise untuk melindungi setiap transaksi Anda.",
-    },
-    {
-      icon: Zap,
-      title: "Integrasi Cepat",
-      description:
-        "Setup dalam hitungan menit dengan dokumentasi lengkap dan API yang mudah digunakan.",
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Support 24/7",
-      description:
-        "Tim support kami siap membantu Anda kapan saja, di mana saja, dalam bahasa Indonesia.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Dashboard Analytics",
-      description:
-        "Monitor performa bisnis Anda dengan dashboard yang informatif dan mudah dipahami.",
-    },
-    {
-      icon: Lock,
-      title: "PCI DSS Certified",
-      description:
-        "Sertifikasi keamanan internasional untuk memastikan data pelanggan Anda aman.",
-    },
-    {
-      icon: Globe,
-      title: "Multi Channel",
-      description:
-        "Terima pembayaran dari berbagai channel: kartu kredit, e-wallet, transfer bank, dan lainnya.",
-    },
-  ];
+  const [data, setData] = useState<HomePageData | null>(null);
+
+  useEffect(() => {
+    homeService.getHomeData().then(setData);
+  }, []);
+
+  if (!data) return null;
+
+  const section = data.featuresSection;
+
+  const getIcon = (iconName: string, props?: { className?: string }) => {
+    const IconComponent = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[iconName];
+    return IconComponent ? <IconComponent {...props} /> : null;
+  };
 
   return (
     <section className="py-20 bg-gray-50" id="features">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Kenapa Pilih <span className="text-blue-600">PayDashNet</span>?
+            {section.title} <span className="text-blue-600">{section.titleHighlight}</span>?
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Solusi lengkap untuk semua kebutuhan payment gateway bisnis Anda
+            {section.subtitle}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {section.features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100"
+              className="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition border-2 border-gray-200 flex flex-col relative"
             >
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <feature.icon className="w-6 h-6 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <h3 className="text-xl font-semibold text-gray-900 mb-3 text-start">
                 {feature.title}
               </h3>
-              <p className="text-gray-600">{feature.description}</p>
+              <p className="text-gray-600 mb-6 flex-grow text-start leading-relaxed">
+                {feature.description}
+              </p>
+              {/* Icon di kiri border bawah */}
+              <div className="absolute bottom-0 left-20 transform -translate-x-1/2 translate-y-1/2">
+                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center border-4 border-white shadow-md">
+                  {getIcon(feature.icon, { className: "w-8 h-8 text-white" })}
+                </div>
+              </div>
             </div>
           ))}
         </div>

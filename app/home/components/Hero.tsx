@@ -1,14 +1,25 @@
 "use client";
 
 import { useScroll, useTransform, motion } from "framer-motion";
-import { useRef } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import * as Icons from "lucide-react";
 import DashboardPreview from "./DashboardPreview";
+import { homeService } from "@/app/home/core/service";
+import { HomePageData } from "@/app/home/core/_models";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [data, setData] = useState<HomePageData | null>(null);
+
+  // Fetch data on mount
+  useEffect(() => {
+    homeService.getHomeData().then(setData);
+  }, []);
+
+  // Use window scroll to avoid ref hydration issues
   const { scrollYProgress } = useScroll({
-    target: containerRef,
     offset: ["start start", "end start"],
   });
 
@@ -16,44 +27,76 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.4], [0, -50]);
 
+  if (!data) {
+    return (
+      <section className="flex flex-col px-4 sm:px-6 lg:px-8 h-screen flex z-10 pt-24">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center">Loading...</div>
+        </div>
+      </section>
+    );
+  }
+
+  const hero = data.hero;
+
+  // Dynamic icon component
+  const getIcon = (iconName: string, props?: { className?: string }) => {
+    const IconComponent = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[iconName];
+    return IconComponent ? <IconComponent {...props} /> : null;
+  };
+
   return (
     <section
       ref={containerRef}
-      className="flex flex-col px-4 sm:px-6 lg:px-8 h-[200vh] flex items-center z-10 pt-24"
+      className="flex flex-col px-4 sm:px-6 lg:px-8 h-[200vh] flex z-10 pt-24"
     >
-      <motion.div style={{ opacity, y }} className="max-w-4xl mx-auto w-full sticky top-50 text-center">
-        <div className="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          Payment Gateway untuk Bisnis Indonesia
-        </div>
-        <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-          Terima Pembayaran Digital dengan{" "}
-          <span className="text-blue-600">Mudah dan Aman</span>
-        </h1>
-        <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-          Sistem payment gateway yang bikin bisnis Anda bisa terima pembayaran
-          dari berbagai channel. Dashboard lengkap, integrasi gampang, dan tim
-          support siap bantu kapan aja.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-          <button className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition">
-            Coba Gratis
-          </button>
-          <button className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition">
-            Jadwalkan Demo
-          </button>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-green-500" />
-            <span>Gratis 30 hari</span>
+      <motion.div style={{ opacity, y }} className="max-w-7xl mx-auto w-full sticky top-50">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Content */}
+          <div>
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+              {hero.title}{" "}
+              <span className="text-blue-600">{hero.titleHighlight}</span>
+            </h1>
+            <p className="text-xl text-gray-600 mb-8">
+              {hero.description}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 mb-8">
+              <Link
+                href={hero.ctaPrimary.link}
+                className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition text-center"
+              >
+                {hero.ctaPrimary.text}
+              </Link>
+              <Link
+                href={hero.ctaSecondary.link}
+                className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition text-center"
+              >
+                {hero.ctaSecondary.text}
+              </Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600">
+              {hero.features.map((feature, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  {getIcon(feature.icon, { className: "w-5 h-5 text-green-500" })}
+                  <span>{feature.text}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-green-500" />
-            <span>Setup cepat</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-green-500" />
-            <span>Support kapan aja</span>
+
+          {/* Right Content - Hero Asset */}
+          <div className="relative">
+            <div className="relative w-full h-full flex items-center justify-center">
+              <Image
+                src="/hero-assets.png"
+                alt="PDN Dashboard Preview"
+                width={1200}
+                height={900}
+                className="object-contain w-full h-auto scale-125"
+                priority
+              />
+            </div>
           </div>
         </div>
       </motion.div>

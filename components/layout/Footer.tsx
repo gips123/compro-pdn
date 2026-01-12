@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Mail, Phone, MapPin, Twitter, Github, Linkedin } from "lucide-react";
 
 export default function Footer() {
@@ -52,9 +53,17 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand Section */}
           <div>
-            <h3 className="text-2xl font-bold text-blue-400 mb-4">PayDashNet</h3>
+            <div className="mb-4">
+              <Image 
+                src="/pdn.png" 
+                alt="PDN - Pos Digital Nusantara" 
+                width={160} 
+                height={56}
+                className="h-12 w-auto brightness-0 invert"
+              />
+            </div>
             <p className="text-gray-400 mb-4">
-              Solusi payment gateway terpercaya untuk bisnis modern di Indonesia.
+              Solusi payment gateway terpercaya untuk bisnis Indonesia dari Pos Digital Nusantara.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social, index) => (

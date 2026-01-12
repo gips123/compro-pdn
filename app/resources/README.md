@@ -26,7 +26,7 @@ resources/
 
 ### 1. **BlogHero**
 - Simple centered hero
-- Title: "PayDashNet Blog" (with blue accent)
+- Title: "PDN Blog" (with blue accent)
 - Subtitle about content type
 - Blue gradient background (from-blue-50)
 - Clean, minimal design

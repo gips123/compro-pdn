@@ -1,6 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { developersService } from "@/app/developers/core/service";
+import { DevelopersPageData } from "@/app/developers/core/_models";
 
 export default function APIStatusSection() {
+  const [data, setData] = useState<DevelopersPageData | null>(null);
+
+  useEffect(() => {
+    developersService.getDevelopersData().then(setData);
+  }, []);
+
+  if (!data) return null;
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,12 +22,14 @@ export default function APIStatusSection() {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <h3 className="text-2xl font-bold text-gray-900">All Systems Operational</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{data.apiStatusSection.statusText}</h3>
               </div>
-              <p className="text-gray-600">API uptime: 99.99% | Last updated: 2 minutes ago</p>
+              <p className="text-gray-600">
+                {data.apiStatusSection.uptimeLabel} {data.apiStatusSection.apiStatus.uptime} | {data.apiStatusSection.lastUpdatedLabel} {data.apiStatusSection.apiStatus.lastUpdated}
+              </p>
             </div>
-            <Link href="#" className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
-              View Status Page
+            <Link href={data.apiStatusSection.ctaLink} className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+              {data.apiStatusSection.ctaText}
             </Link>
           </div>
         </div>

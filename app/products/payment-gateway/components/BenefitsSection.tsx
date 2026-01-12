@@ -1,18 +1,20 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import StatsCard from "./StatsCard";
+import { paymentGatewayService } from "@/app/products/payment-gateway/core/service";
+import { PaymentGatewayPageData } from "@/app/products/payment-gateway/core/_models";
 
 export default function BenefitsSection() {
-  const benefits = [
-    "Integrasi mudah dengan dokumentasi lengkap",
-    "Dashboard real-time untuk monitoring transaksi",
-    "Fraud detection & prevention system",
-    "Recurring billing untuk subscription",
-    "Customizable payment page",
-    "Webhook & API callback",
-    "Multi-user management",
-    "Export data & reporting"
-  ];
+  const [data, setData] = useState<PaymentGatewayPageData | null>(null);
+
+  useEffect(() => {
+    paymentGatewayService.getPaymentGatewayData().then(setData);
+  }, []);
+
+  if (!data) return null;
 
   return (
     <section className="py-20 bg-white">
@@ -20,10 +22,10 @@ export default function BenefitsSection() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
-              Kenapa Pilih Payment Gateway Kami?
+              {data.benefitsSection.title}
             </h2>
             <div className="space-y-4">
-              {benefits.map((benefit, index) => (
+              {data.benefits.map((benefit, index) => (
                 <div key={index} className="flex items-start gap-3">
                   <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
                   <span className="text-lg text-gray-700">{benefit}</span>
@@ -31,8 +33,8 @@ export default function BenefitsSection() {
               ))}
             </div>
             <div className="mt-8">
-              <Link href="/pricing" className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Lihat Harga
+              <Link href={data.benefitsSection.cta.link} className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                {data.benefitsSection.cta.text}
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>

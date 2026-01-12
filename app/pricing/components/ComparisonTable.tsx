@@ -1,18 +1,18 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
+import { pricingService } from "@/app/pricing/core/service";
+import { PricingPageData } from "@/app/pricing/core/_models";
 
 export default function ComparisonTable() {
-  const comparisonData = [
-    { feature: "Transaction Fee", starter: "2.9% + Rp 2K", business: "2.5% + Rp 1.5K", enterprise: "Custom" },
-    { feature: "Setup Fee", starter: "Gratis", business: "Rp 500K", enterprise: "Custom" },
-    { feature: "Virtual Account", starter: true, business: true, enterprise: true },
-    { feature: "E-wallet & QRIS", starter: true, business: true, enterprise: true },
-    { feature: "Credit Card", starter: false, business: true, enterprise: true },
-    { feature: "Dashboard Analytics", starter: "Basic", business: "Premium", enterprise: "Advanced" },
-    { feature: "API & Webhook", starter: false, business: true, enterprise: true },
-    { feature: "Custom Branding", starter: false, business: true, enterprise: true },
-    { feature: "Support", starter: "Email", business: "Chat", enterprise: "24/7 Dedicated" },
-    { feature: "SLA", starter: false, business: false, enterprise: true },
-  ];
+  const [data, setData] = useState<PricingPageData | null>(null);
+
+  useEffect(() => {
+    pricingService.getPricingData().then(setData);
+  }, []);
+
+  if (!data) return null;
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
@@ -38,44 +38,46 @@ export default function ComparisonTable() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {comparisonData.map((row, index) => (
-                  <tr key={index}>
-                    <td className="px-6 py-4 text-sm text-gray-900">{row.feature}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600 text-center">
-                      {typeof row.starter === "boolean" ? (
-                        row.starter ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
+                {data.comparison.map((category) =>
+                  category.features.map((feature, index) => (
+                    <tr key={`${category.category}-${index}`}>
+                      <td className="px-6 py-4 text-sm text-gray-900">{feature.name}</td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof feature.starter === "boolean" ? (
+                          feature.starter ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
                         ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        row.starter
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 text-center">
-                      {typeof row.business === "boolean" ? (
-                        row.business ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          feature.starter
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof feature.business === "boolean" ? (
+                          feature.business ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
                         ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        row.business
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 text-center">
-                      {typeof row.enterprise === "boolean" ? (
-                        row.enterprise ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          feature.business
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-sm text-gray-600 text-center">
+                        {typeof feature.enterprise === "boolean" ? (
+                          feature.enterprise ? (
+                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 text-gray-300 mx-auto" />
+                          )
                         ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        row.enterprise
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                          feature.enterprise
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

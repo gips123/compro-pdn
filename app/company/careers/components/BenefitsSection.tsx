@@ -16,7 +16,7 @@ export default function BenefitsSection() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
-              Why Work at PayDashNet?
+              Why Work at PDN?
             </h2>
             <p className="text-lg text-gray-600 mb-8">
               We believe in creating an environment where everyone can do their best work and grow their career.

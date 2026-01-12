@@ -35,7 +35,7 @@ export default function DashboardSidebar() {
     <div className="w-56 bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
       <div className="flex items-center px-4 py-3 border-b border-gray-200">
-        <div className="text-lg font-bold text-blue-600">PayDashNet</div>
+        <div className="text-lg font-bold text-blue-600">PDN</div>
       </div>
 
       {/* Menu */}

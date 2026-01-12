@@ -16,18 +16,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "PayDashNet - Payment Gateway untuk Bisnis Indonesia",
-    template: "%s | PayDashNet",
+    default: "PDN - Pos Digital Nusantara | Payment Gateway Indonesia",
+    template: "%s | PDN",
   },
-  description: "Solusi payment gateway terpercaya untuk bisnis Indonesia. Dashboard yang mudah digunakan, integrasi cepat, dan keamanan terjamin.",
-  keywords: ["payment gateway", "payment", "fintech", "indonesia", "dashboard", "e-commerce"],
-  authors: [{ name: "PayDashNet" }],
+  description: "Solusi payment gateway terpercaya dari Pos Digital Nusantara untuk bisnis Indonesia. Dashboard yang mudah digunakan, integrasi cepat, dan keamanan terjamin.",
+  keywords: ["payment gateway", "payment", "fintech", "indonesia", "dashboard", "e-commerce", "pos digital nusantara", "pdn"],
+  authors: [{ name: "Pos Digital Nusantara" }],
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://paydashnet.com",
-    siteName: "PayDashNet",
-    title: "PayDashNet - Payment Gateway untuk Bisnis Indonesia",
+    url: "https://pdn.co.id",
+    siteName: "PDN - Pos Digital Nusantara",
+    title: "PDN - Payment Gateway untuk Bisnis Indonesia",
     description: "Solusi payment gateway terpercaya untuk bisnis Indonesia",
   },
 };

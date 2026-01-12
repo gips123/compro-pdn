@@ -3,12 +3,12 @@ import Link from "next/link";
 
 export default function PopularArticles() {
   const popularArticles = [
-    "How do I get started with PayDashNet?",
+    "How do I get started with PDN?",
     "What payment methods are supported?",
     "How long does settlement take?",
     "How do I integrate the API?",
     "What are the transaction fees?",
-    "How secure is PayDashNet?",
+    "How secure is PDN?",
     "Can I test in sandbox mode?",
     "How do I handle refunds?",
   ];

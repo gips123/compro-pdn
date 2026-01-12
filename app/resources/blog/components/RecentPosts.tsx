@@ -29,7 +29,7 @@ export default function RecentPosts() {
     },
     {
       title: "Success Story: How XYZ Increased Revenue by 45%",
-      excerpt: "Learn how XYZ Company used PayDashNet to streamline payments and boost their revenue.",
+      excerpt: "Learn how XYZ Company used PDN to streamline payments and boost their revenue.",
       date: "December 25, 2025",
       author: "Customer Success",
       category: "Case Study",

@@ -15,7 +15,7 @@ export default function SecurityCTA() {
                   Responsible Disclosure Program
                 </h2>
                 <p className="text-lg text-gray-600 mb-6">
-                  We welcome security researchers to report vulnerabilities through our responsible disclosure program. We're committed to working with the security community to keep PayDashNet safe.
+                  We welcome security researchers to report vulnerabilities through our responsible disclosure program. We're committed to working with the security community to keep PDN safe.
                 </p>
                 <Link href="/contact" className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
                   Report a Vulnerability
