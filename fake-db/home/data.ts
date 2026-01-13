@@ -51,13 +51,13 @@ export const homeData: HomePageData = {
         icon: "Smartphone",
         title: "E-Wallet",
         description: "5+ platform",
-        color: "purple",
+        color: "blue",
       },
       {
         icon: "QrCode",
         title: "QRIS",
         description: "Scan & pay",
-        color: "green",
+        color: "blue",
       },
     ],
     floatingBadge: {

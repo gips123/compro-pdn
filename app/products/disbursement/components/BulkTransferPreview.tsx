@@ -17,7 +17,7 @@ export default function BulkTransferPreview() {
                 <div className="text-sm text-gray-500">Rp {transfer.amount}</div>
               </div>
               <span className={`text-xs px-2 py-1 rounded-full ${
-                transfer.status === "Success" ? "bg-green-100 text-green-600" : "bg-yellow-100 text-yellow-600"
+                transfer.status === "Success" ? "bg-blue-100 text-blue-600" : "bg-blue-100 text-blue-600"
               }`}>
                 {transfer.status}
               </span>
@@ -31,7 +31,7 @@ export default function BulkTransferPreview() {
           </div>
           <div className="flex justify-between text-sm mt-2">
             <span className="text-gray-600">Total Amount</span>
-            <span className="font-semibold text-green-600">Rp 4.2 Miliar</span>
+            <span className="font-semibold text-blue-600">Rp 4.2 Miliar</span>
           </div>
         </div>
       </div>

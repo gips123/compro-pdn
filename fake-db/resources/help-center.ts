@@ -1,16 +1,6 @@
 import { HelpCenterPageData } from "@/app/resources/help-center/core/_models";
 
-export const helpCenterData: HelpCenterPageData = {
-  hero: {
-    title: "How can we",
-    titleHighlight: "help",
-    description: "Search our knowledge base or browse categories below",
-    searchPlaceholder: "Search for articles, guides, or FAQs...",
-  },
-  categoriesSection: {
-    title: "Browse by Category",
-  },
-  categories: [
+const categories = [
   {
     id: "1",
     name: "Getting Started",
@@ -59,7 +49,19 @@ export const helpCenterData: HelpCenterPageData = {
     description: "Solusi untuk masalah umum",
     articleCount: 15,
   },
-  ],
+];
+
+export const helpCenterData: HelpCenterPageData = {
+  hero: {
+    title: "How can we",
+    titleHighlight: "help",
+    description: "Search our knowledge base or browse categories below",
+    searchPlaceholder: "Search for articles, guides, or FAQs...",
+  },
+  categoriesSection: {
+    title: "Browse by Category",
+  },
+  categories: categories,
   popularArticles: [
     {
       id: "1",

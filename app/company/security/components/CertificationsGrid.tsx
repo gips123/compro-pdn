@@ -37,10 +37,10 @@ export default function CertificationsGrid() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {certifications.map((cert, index) => (
-            <div key={index} className="bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-green-600 transition">
+            <div key={index} className="bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-blue-600 transition">
               <div className="flex items-start justify-between mb-3">
-                <FileCheck className="w-8 h-8 text-green-600" />
-                <span className="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full font-semibold">
+                <FileCheck className="w-8 h-8 text-blue-600" />
+                <span className="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded-full font-semibold">
                   {cert.status}
                 </span>
               </div>

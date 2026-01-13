@@ -41,7 +41,7 @@ export default function DevelopersHero() {
         <div className="mt-12 bg-gray-950 rounded-xl p-6 border border-gray-700">
           <div className="flex items-center justify-between mb-4">
             <span className="text-sm text-gray-400">{data.hero.codeExample.label}</span>
-            <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">{data.hero.codeExample.language}</span>
+            <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">{data.hero.codeExample.language}</span>
           </div>
           <pre className="text-sm text-gray-300 overflow-x-auto">
             <code>{data.hero.codeExample.code}</code>

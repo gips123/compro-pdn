@@ -27,7 +27,7 @@ export default function BenefitsSection() {
             <div className="space-y-4">
               {data.benefits.map((benefit, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+                  <CheckCircle2 className="w-6 h-6 text-blue-500 flex-shrink-0 mt-1" />
                   <span className="text-lg text-gray-700">{benefit}</span>
                 </div>
               ))}

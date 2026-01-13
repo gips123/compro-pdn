@@ -22,10 +22,11 @@ export default function Navbar() {
     {
       label: "Solutions",
       dropdownItems: [
-        { href: "/solutions/ecommerce", label: "E-Commerce", description: "For online stores" },
+        { href: "/solutions/small-business", label: "Small Business", description: "For small & medium businesses" },
+        { href: "/solutions/enterprise-business", label: "Enterprise Business", description: "For large enterprises" },
       ]
     },
-    { href: "/developers", label: "Developers" },
+    // { href: "/developers", label: "Developers" },
     { href: "/pricing", label: "Pricing" },
     {
       label: "Resources",
@@ -38,8 +39,8 @@ export default function Navbar() {
       label: "Company",
       dropdownItems: [
         { href: "/about", label: "About Us", description: "Our story & mission" },
-        { href: "/company/careers", label: "Careers", description: "Join our team" },
-        { href: "/company/security", label: "Security", description: "Trust & compliance" },
+        // { href: "/company/careers", label: "Careers", description: "Join our team" },
+        // { href: "/company/security", label: "Security", description: "Trust & compliance" },
         { href: "/contact", label: "Contact", description: "Get in touch" },
       ]
     },

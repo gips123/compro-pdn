@@ -27,7 +27,7 @@ export default function StorySection() {
               ))}
             </div>
           </div>
-          <div className="bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl p-8 h-96 flex items-center justify-center">
+          <div className="bg-gradient-to-br from-blue-100 to-blue-100 rounded-2xl p-8 h-96 flex items-center justify-center">
             <div className="text-center">
               <div className="text-6xl font-bold text-blue-600 mb-2">
                 {data.story.foundedYear}

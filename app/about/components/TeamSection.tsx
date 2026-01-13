@@ -28,7 +28,7 @@ export default function TeamSection() {
         <div className="grid md:grid-cols-4 gap-8">
           {data.team.members.map((member, index) => (
             <div key={index} className="text-center">
-              <div className="w-32 h-32 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-32 h-32 bg-gradient-to-br from-blue-500 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                 <span className="text-3xl font-bold text-white">{member.initial}</span>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-1">{member.name}</h3>

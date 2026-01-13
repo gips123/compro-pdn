@@ -33,8 +33,8 @@ export default function SDKsSection() {
                     <span className="font-semibold text-gray-900">{sdk.name}</span>
                     <span className={`text-xs px-2 py-1 rounded-full ${
                       sdk.status === "Stable" 
-                        ? "bg-green-100 text-green-600" 
-                        : "bg-yellow-100 text-yellow-600"
+                        ? "bg-blue-100 text-blue-600" 
+                        : "bg-blue-100 text-blue-600"
                     }`}>
                       {sdk.status}
                     </span>

@@ -30,7 +30,7 @@ export default function PricingCard({
       }`}
     >
       {badge && (
-        <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold">
+        <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold">
           {badge}
         </div>
       )}
@@ -63,7 +63,7 @@ export default function PricingCard({
           <li key={index} className="flex items-start gap-3">
             <svg
               className={`w-6 h-6 flex-shrink-0 ${
-                highlighted ? "text-white" : "text-green-500"
+                highlighted ? "text-white" : "text-blue-500"
               }`}
               fill="currentColor"
               viewBox="0 0 20 20"

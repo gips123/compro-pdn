@@ -45,7 +45,7 @@ export default function ComparisonTable() {
                       <td className="px-6 py-4 text-sm text-gray-600 text-center">
                         {typeof feature.starter === "boolean" ? (
                           feature.starter ? (
-                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                            <Check className="w-5 h-5 text-blue-500 mx-auto" />
                           ) : (
                             <X className="w-5 h-5 text-gray-300 mx-auto" />
                           )
@@ -56,7 +56,7 @@ export default function ComparisonTable() {
                       <td className="px-6 py-4 text-sm text-gray-600 text-center">
                         {typeof feature.business === "boolean" ? (
                           feature.business ? (
-                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                            <Check className="w-5 h-5 text-blue-500 mx-auto" />
                           ) : (
                             <X className="w-5 h-5 text-gray-300 mx-auto" />
                           )
@@ -67,7 +67,7 @@ export default function ComparisonTable() {
                       <td className="px-6 py-4 text-sm text-gray-600 text-center">
                         {typeof feature.enterprise === "boolean" ? (
                           feature.enterprise ? (
-                            <Check className="w-5 h-5 text-green-500 mx-auto" />
+                            <Check className="w-5 h-5 text-blue-500 mx-auto" />
                           ) : (
                             <X className="w-5 h-5 text-gray-300 mx-auto" />
                           )

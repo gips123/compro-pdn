@@ -34,7 +34,7 @@ export default function ContactForm() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-              Nama Lengkap <span className="text-red-500">*</span>
+              Nama Lengkap <span className="text-blue-500">*</span>
             </label>
             <input
               type="text"
@@ -50,7 +50,7 @@ export default function ContactForm() {
 
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email <span className="text-red-500">*</span>
+              Email <span className="text-blue-500">*</span>
             </label>
             <input
               type="email"
@@ -96,7 +96,7 @@ export default function ContactForm() {
 
           <div>
             <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-              Pesan <span className="text-red-500">*</span>
+              Pesan <span className="text-blue-500">*</span>
             </label>
             <textarea
               id="message"

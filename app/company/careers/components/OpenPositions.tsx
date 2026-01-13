@@ -63,14 +63,14 @@ export default function OpenPositions() {
           {openPositions.map((position, index) => (
             <div
               key={index}
-              className="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-purple-600 hover:shadow-lg transition group"
+              className="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-blue-600 hover:shadow-lg transition group"
             >
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-start gap-4 mb-3">
-                    <Briefcase className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
+                    <Briefcase className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
                     <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-gray-900 mb-1 group-hover:text-purple-600 transition">
+                      <h3 className="text-xl font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition">
                         {position.title}
                       </h3>
                       <p className="text-gray-600 mb-3">{position.description}</p>
@@ -93,7 +93,7 @@ export default function OpenPositions() {
                 </div>
                 <Link
                   href="#"
-                  className="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition flex items-center gap-2 whitespace-nowrap w-fit"
+                  className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition flex items-center gap-2 whitespace-nowrap w-fit"
                 >
                   Apply Now
                   <ArrowRight className="w-5 h-5" />
@@ -111,7 +111,7 @@ export default function OpenPositions() {
           <p className="text-gray-600 mb-4">
             We're always looking for talented people. Send us your resume and we'll keep you in mind for future opportunities.
           </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 text-purple-600 font-semibold hover:gap-3 transition-all">
+          <Link href="/contact" className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all">
             Send Your Resume
             <ArrowRight className="w-5 h-5" />
           </Link>

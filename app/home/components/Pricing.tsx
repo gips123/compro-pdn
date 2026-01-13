@@ -119,7 +119,7 @@ export default function Pricing() {
                   <li key={featureIndex} className="flex items-start gap-3">
                     <Check
                       className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
-                        plan.popular ? "text-blue-200" : "text-green-500"
+                        plan.popular ? "text-blue-200" : "text-blue-500"
                       }`}
                     />
                     <span

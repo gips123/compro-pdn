@@ -33,7 +33,7 @@ export default function UseCasesSection() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {data.useCases.map((useCase, index) => (
             <div key={index} className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
-              {getIcon(useCase.icon, { className: "w-10 h-10 text-green-600 mb-4" })}
+              {getIcon(useCase.icon, { className: "w-10 h-10 text-blue-600 mb-4" })}
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{useCase.title}</h3>
               <p className="text-gray-600 mb-3">{useCase.description}</p>
               {useCase.examples && useCase.examples.length > 0 && (

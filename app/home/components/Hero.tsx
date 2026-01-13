@@ -78,7 +78,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600">
               {hero.features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  {getIcon(feature.icon, { className: "w-5 h-5 text-green-500" })}
+                  {getIcon(feature.icon, { className: "w-5 h-5 text-blue-500" })}
                   <span>{feature.text}</span>
                 </div>
               ))}

@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import * as Icons from "lucide-react";
-import { ecommerceService } from "@/app/solutions/ecommerce/core/service";
-import { EcommercePageData } from "@/app/solutions/ecommerce/core/_models";
+import { smallBusinessService } from "@/app/solutions/small-business/core/service";
+import { SmallBusinessPageData } from "@/app/solutions/small-business/core/_models";
 
 export default function FeaturesSection() {
-  const [data, setData] = useState<EcommercePageData | null>(null);
+  const [data, setData] = useState<SmallBusinessPageData | null>(null);
 
   useEffect(() => {
-    ecommerceService.getEcommerceData().then(setData);
+    smallBusinessService.getSmallBusinessData().then(setData);
   }, []);
 
   if (!data) return null;
@@ -37,8 +37,8 @@ export default function FeaturesSection() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {data.features.map((feature, index) => (
             <div key={index} className="text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
-                {getIcon(feature.icon, { className: "w-8 h-8 text-purple-600" })}
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                {getIcon(feature.icon, { className: "w-8 h-8 text-blue-600" })}
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
               <p className="text-gray-600">{feature.description}</p>

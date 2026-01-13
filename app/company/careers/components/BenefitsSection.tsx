@@ -24,13 +24,13 @@ export default function BenefitsSection() {
             <div className="grid grid-cols-2 gap-4">
               {benefits.map((benefit, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
                   <span className="text-gray-700">{benefit}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="bg-gradient-to-br from-purple-100 to-purple-50 rounded-2xl p-12 h-96">
+          <div className="bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl p-12 h-96">
             <div className="flex items-center justify-center h-full text-gray-400">
               [Team Photo Placeholder]
             </div>
