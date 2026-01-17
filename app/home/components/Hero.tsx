@@ -23,9 +23,10 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Hero langsung pudar saat pertama kali scroll - instant response
-  const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 0.4], [0, -50]);
+  // Hero content memudar hingga hilang saat scroll
+  // Range lebih halus: mulai fade di 0, hilang total di 0.3
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.3], [0, -30]);
 
   if (!data) {
     return (
@@ -50,7 +51,10 @@ export default function Hero() {
       ref={containerRef}
       className="flex flex-col px-4 sm:px-6 lg:px-8 h-[200vh] flex z-10 pt-24"
     >
-      <motion.div style={{ opacity, y }} className="max-w-7xl mx-auto w-full sticky top-50">
+      <motion.div 
+        style={{ opacity, y }} 
+        className="max-w-7xl mx-auto w-full sticky top-50"
+      >
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div>
